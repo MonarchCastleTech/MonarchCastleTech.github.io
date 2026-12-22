@@ -21,10 +21,20 @@ jobs:
           node-version: 24
 
       - name: Check live site routes and data freshness
+        id: live_site
+        continue-on-error: true
         run: node scripts/check-live-site.mjs
         env:
           SITE_BASE_URL: https://monarchcastletech.github.io
           SITE_DATA_MAX_AGE_HOURS: "12"
 
       - name: Check every public product
+        id: portfolio
+        continue-on-error: true
         run: node scripts/check-portfolio-sites.mjs
+
+      - name: Fail if either live health check failed
+        if: steps.live_site.outcome == 'failure' || steps.portfolio.outcome == 'failure'
+        run: |
+          echo "::error::One or more live site health checks failed. Both checks ran; see the failed step(s) above for details."
+          exit 1
