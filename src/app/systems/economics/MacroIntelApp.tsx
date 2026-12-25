@@ -12,6 +12,7 @@ import {
 import { useSystemData } from '../../hooks/useSystemData';
 import { SystemSubHeader } from '../../components/viz/SystemHeaderBar';
 import { HorizontalBarChart } from '../../components/viz/TelemetryCharts';
+import { CountryCrossLinkBar } from '../../components/viz/CountryCrossLinkBar';
 import { formatUtcStamp } from '../../lib/dataIntegrity';
 
 interface MacroNode {
@@ -341,6 +342,9 @@ export default function MacroIntelApp() {
               </div>
             </div>
           </div>
+
+          {/* Unified Country Cross-Link Dossier */}
+          <CountryCrossLinkBar iso3={selectedNode.iso3} currentApp="macrointel" />
 
           {/* Selected Economy Macro KPI Strip */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

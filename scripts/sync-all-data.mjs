@@ -478,28 +478,26 @@ async function syncAll() {
       remote: 'artifacts/website_publishing/site_snapshot/latest/backtest_summary.json',
     });
 
-    const enrichedCountries = (forecastSnapshot?.countries ?? []).map((c) => {
-      const iso = String(c.iso3 ?? '').toLowerCase();
-      let detail = null;
-      const localDetail = readLocal(
-        `sdcofa/georisk/artifacts/website_publishing/site_snapshot/latest/countries/${iso}.json`,
-      );
-      if (localDetail) {
-        try {
-          detail = scrubPaths(JSON.parse(localDetail));
-        } catch {
-          // ignore
-        }
-      }
-      return {
-        ...scrubPaths(c),
-        region_name: detail?.region_name ?? c.region_name ?? null,
-        summary: detail?.summary ?? null,
-        top_drivers: detail?.top_drivers ?? [],
-        chronology: detail?.chronology ?? [],
-        centre: computeCountryCentre(c.country_name),
-      };
-    });
+    const enrichedCountries = await Promise.all(
+      (forecastSnapshot?.countries ?? []).map(async (c) => {
+        const iso = String(c.iso3 ?? '').toLowerCase();
+        const { data: detail } = await loadJson({
+          local: `sdcofa/georisk/artifacts/website_publishing/site_snapshot/latest/countries/${iso}.json`,
+          org: 'SDCofA',
+          repo: 'georisk',
+          remote: `artifacts/website_publishing/site_snapshot/latest/countries/${iso}.json`,
+        });
+        const cleanDetail = detail ? scrubPaths(detail) : null;
+        return {
+          ...scrubPaths(c),
+          region_name: cleanDetail?.region_name ?? c.region_name ?? null,
+          summary: cleanDetail?.summary ?? null,
+          top_drivers: cleanDetail?.top_drivers ?? [],
+          chronology: cleanDetail?.chronology ?? [],
+          centre: computeCountryCentre(c.country_name),
+        };
+      }),
+    );
 
     manifest.push(
       writePayload(
@@ -1070,6 +1068,147 @@ async function syncAll() {
         raw?.meta?.generated,
       ),
     );
+  }
+
+  // 26. Unified Country Intelligence Dossier (Live World Bank API v2 + MacroIntel + ESGMap + GeoRisk 60)
+  {
+    async function fetchWbIndicator(code) {
+      try {
+        const res = await fetch(
+          `https://api.worldbank.org/v2/country/all/indicator/${code}?format=json&mrv=3&per_page=1000`,
+          { headers: { 'User-Agent': 'MonarchCastleSync/2.0' } },
+        );
+        if (!res.ok) return {};
+        const arr = await res.json();
+        const rows = Array.isArray(arr) && Array.isArray(arr[1]) ? arr[1] : [];
+        const map = {};
+        for (const r of rows) {
+          const iso3 = String(r.countryiso3code || '').toUpperCase();
+          if (iso3 && r.value !== null && r.value !== undefined && !map[iso3]) {
+            map[iso3] = { value: Number(r.value), year: String(r.date || '') };
+          }
+        }
+        return map;
+      } catch {
+        return {};
+      }
+    }
+
+    const [gdpMap, cpiMap, unempMap, tradeMap, renewMap] = await Promise.all([
+      fetchWbIndicator('NY.GDP.MKTP.KD.ZG'),
+      fetchWbIndicator('FP.CPI.TOTL.ZG'),
+      fetchWbIndicator('SL.UEM.TOTL.ZS'),
+      fetchWbIndicator('NE.TRD.GNFS.ZS'),
+      fetchWbIndicator('EG.FEC.RNEW.ZS'),
+    ]);
+
+    const wbLive = Object.keys(gdpMap).length > 50;
+    const dossier = {};
+    const ensure = (iso3) => {
+      const k = String(iso3 || '').toUpperCase();
+      if (!k || k.length !== 3) return null;
+      if (!dossier[k]) dossier[k] = { iso3: k };
+      return dossier[k];
+    };
+
+    for (const [iso3, v] of Object.entries(gdpMap)) {
+      const e = ensure(iso3);
+      if (e) { e.wb = e.wb || {}; e.wb.gdpGrowth = v; }
+    }
+    for (const [iso3, v] of Object.entries(cpiMap)) {
+      const e = ensure(iso3);
+      if (e) { e.wb = e.wb || {}; e.wb.inflation = v; }
+    }
+    for (const [iso3, v] of Object.entries(unempMap)) {
+      const e = ensure(iso3);
+      if (e) { e.wb = e.wb || {}; e.wb.unemployment = v; }
+    }
+    for (const [iso3, v] of Object.entries(tradeMap)) {
+      const e = ensure(iso3);
+      if (e) { e.wb = e.wb || {}; e.wb.tradePctGdp = v; }
+    }
+    for (const [iso3, v] of Object.entries(renewMap)) {
+      const e = ensure(iso3);
+      if (e) { e.wb = e.wb || {}; e.wb.renewablePct = v; }
+    }
+
+    // Merge MacroIntel top export partners
+    try {
+      const macro = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'macrointel.json'), 'utf8'));
+      const nodes = macro?.data?.nodes ?? [];
+      const links = macro?.data?.links ?? [];
+      const iso2ToNode = new Map(nodes.map((n) => [n.iso2, n]));
+      const bestByIso2 = new Map();
+      const countByIso2 = new Map();
+      for (const l of links) {
+        countByIso2.set(l.s, (countByIso2.get(l.s) || 0) + 1);
+        const val = Number(l.v || 0);
+        const cur = bestByIso2.get(l.s);
+        if (!cur || val > cur.v) bestByIso2.set(l.s, { t: l.t, v: val });
+      }
+      for (const n of nodes) {
+        const e = ensure(n.iso3);
+        if (!e) continue;
+        e.name = e.name || n.country;
+        const top = bestByIso2.get(n.iso2);
+        const partner = top ? iso2ToNode.get(top.t) : null;
+        e.trade = {
+          topExportPartner: partner ? `${partner.country} (${partner.iso3})` : undefined,
+          topExportUsdM: top ? Math.round(top.v / 1e6) : undefined,
+          partnerCount: countByIso2.get(n.iso2) || 0,
+        };
+      }
+    } catch {
+      // ignore
+    }
+
+    // Merge ESGMap pillars
+    try {
+      const esg = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'esgmap.json'), 'utf8'));
+      for (const item of esg?.countries ?? []) {
+        const c = item.country ?? item;
+        const e = ensure(c.iso3);
+        if (!e) continue;
+        e.name = e.name || c.name;
+        e.esg = {
+          environmental: typeof c.renewable === 'number' ? c.renewable : null,
+          social: typeof c.score === 'number' ? c.score : null,
+          governance: typeof c.governance === 'number' ? c.governance : null,
+          tier: c.tier ?? 'base',
+        };
+      }
+    } catch {
+      // ignore
+    }
+
+    // Merge GeoRisk 60-nation onset scores
+    try {
+      const geo = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'georisk.json'), 'utf8'));
+      for (const c of geo?.forecastSnapshot?.countries ?? []) {
+        const e = ensure(c.iso3);
+        if (!e) continue;
+        e.name = e.name || c.country_name;
+        e.georisk = {
+          score: c.score,
+          rank: c.rank,
+          forecastAsOf: c.forecast_as_of,
+        };
+      }
+    } catch {
+      // ignore
+    }
+
+    fs.writeFileSync(
+      path.join(OUT_DIR, 'country-dossier.json'),
+      JSON.stringify({
+        generatedAt: syncedAt,
+        worldBankLive: wbLive,
+        countryCount: Object.keys(dossier).length,
+        countries: dossier,
+      }),
+      'utf8',
+    );
+    console.log(`  [LIVE] country-dossier (unified WB+Macro+ESG+GeoRisk) -> ${Object.keys(dossier).length} countries (wbLive=${wbLive})`);
   }
 
   fs.writeFileSync(

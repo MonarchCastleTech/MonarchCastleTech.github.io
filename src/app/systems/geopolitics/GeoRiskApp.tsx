@@ -194,7 +194,7 @@ export default function GeoRiskApp() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="border border-white/12 bg-[#0E1014] p-5 lg:col-span-7">
                 <div className="mb-3 flex items-center justify-between font-mono text-[10.5px] tracking-[0.14em] text-white/55 uppercase">
-                  <span>30-NATION MONITORED COVERAGE MAP</span>
+                  <span>{countries.length}-NATION MONITORED COVERAGE MAP</span>
                   <span>{markers.length} GEO-VERIFIED NODES</span>
                 </div>
                 <TacticalMap

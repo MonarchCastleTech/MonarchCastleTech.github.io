@@ -145,7 +145,7 @@ export const SYSTEMS: SystemDescriptor[] = [
     cadence: '30-DAY HORIZON',
     status: 'LIVE',
     summary:
-      '30-day structural conflict-onset logit model across 30 monitored jurisdictions with ACLED/GDELT driver chronologies, model card, and backtest metrics.',
+      '30-day structural conflict-onset logit model across 60 monitored jurisdictions with live GDELT 2.0, World Bank WDI, and WTI inputs, model card, and backtest metrics.',
     integrityNote: 'Latest published snapshot date and monitoring-only alert tier disclosed inline.',
     methodologyUrl: 'https://github.com/SDCofA/georisk/blob/main/README.md',
     legacyUrl: 'https://monarchcastle.com/sdcofa/georisk/',

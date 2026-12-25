@@ -16,6 +16,7 @@ import { useSystemData } from '../../hooks/useSystemData';
 import { SystemSubHeader } from '../../components/viz/SystemHeaderBar';
 import { TacticalMap, type MapMarker } from '../../components/viz/TacticalMap';
 import { Sparkline } from '../../components/viz/TelemetryCharts';
+import { CountryCrossLinkBar } from '../../components/viz/CountryCrossLinkBar';
 import { formatUtcStamp } from '../../lib/dataIntegrity';
 
 interface GlobalCountry {
@@ -701,6 +702,10 @@ export default function EconMapApp() {
                           )}
                         </button>
                       )}
+                    </div>
+
+                    <div className="mt-4">
+                      <CountryCrossLinkBar iso3={selectedEntity.iso3} currentApp="econmap" />
                     </div>
 
                     <div className="mt-4 grid grid-cols-3 gap-2 font-mono text-[10px]">

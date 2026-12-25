@@ -12,6 +12,7 @@ import {
 import { useSystemData } from '../../hooks/useSystemData';
 import { SystemSubHeader } from '../../components/viz/SystemHeaderBar';
 import { Sparkline } from '../../components/viz/TelemetryCharts';
+import { CountryCrossLinkBar } from '../../components/viz/CountryCrossLinkBar';
 import { formatUtcStamp } from '../../lib/dataIntegrity';
 
 interface EsgCountryRecord {
@@ -604,6 +605,8 @@ export default function EsgMapApp() {
                     {selectedRecord.country.tier} TIER · RK #{selectedRecord.rank}
                   </span>
                 </div>
+
+                <CountryCrossLinkBar iso3={selectedRecord.country.iso3} currentApp="esgmap" />
 
                 {/* Live Editorial vs Published Score */}
                 <div className="grid grid-cols-2 gap-3 font-mono tabular-nums">

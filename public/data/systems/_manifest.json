@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-25T03:31:18.942Z",
+  "generatedAt": "2026-12-25T04:05:05.469Z",
   "count": 25,
   "liveCount": 25,
   "systems": [
     {
       "slug": "wti",
       "bytes": 159053,
-      "syncedAt": "2026-12-25T03:31:20.595Z",
+      "syncedAt": "2026-12-25T04:05:07.334Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-25T00:23:54.153541+00:00",
       "status": "LIVE"
@@ -14,39 +14,39 @@
     {
       "slug": "mena",
       "bytes": 71403,
-      "syncedAt": "2026-12-25T03:31:21.478Z",
+      "syncedAt": "2026-12-25T04:05:08.348Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T22:00:00Z",
       "status": "LIVE"
     },
     {
       "slug": "bnti",
-      "bytes": 26516,
-      "syncedAt": "2026-12-25T03:31:21.693Z",
+      "bytes": 48607,
+      "syncedAt": "2026-12-25T04:05:08.866Z",
       "origin": "github-live",
-      "upstreamTimestamp": "2026-12-04T03:11:27.395059",
+      "upstreamTimestamp": "2026-12-25T04:04:13.230402",
       "status": "LIVE"
     },
     {
       "slug": "election",
       "bytes": 57972,
-      "syncedAt": "2026-12-25T03:31:22.900Z",
+      "syncedAt": "2026-12-25T04:05:09.797Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-08-09T18:06:04.685159Z",
       "status": "LIVE"
     },
     {
       "slug": "georisk",
-      "bytes": 20457,
-      "syncedAt": "2026-12-25T03:31:24.181Z",
+      "bytes": 50709,
+      "syncedAt": "2026-12-25T04:05:12.145Z",
       "origin": "github-live",
-      "upstreamTimestamp": "2026-03-29T00:34:18.086724+00:00",
+      "upstreamTimestamp": "2026-12-25T04:03:09.479382+00:00",
       "status": "LIVE"
     },
     {
       "slug": "caspian-black-sea-monitor",
       "bytes": 16970,
-      "syncedAt": "2026-12-25T03:31:24.394Z",
+      "syncedAt": "2026-12-25T04:05:12.452Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T22:44:46.539767+00:00",
       "status": "LIVE"
@@ -54,7 +54,7 @@
     {
       "slug": "mena-energy-flow",
       "bytes": 13267,
-      "syncedAt": "2026-12-25T03:31:24.740Z",
+      "syncedAt": "2026-12-25T04:05:12.761Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T18:57:25.185394+00:00",
       "status": "LIVE"
@@ -62,7 +62,7 @@
     {
       "slug": "port-congestion-pulse",
       "bytes": 13940,
-      "syncedAt": "2026-12-25T03:31:25.098Z",
+      "syncedAt": "2026-12-25T04:05:13.079Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T19:13:18.534799+00:00",
       "status": "LIVE"
@@ -70,7 +70,7 @@
     {
       "slug": "tr-economic-sentiment",
       "bytes": 20638,
-      "syncedAt": "2026-12-25T03:31:25.773Z",
+      "syncedAt": "2026-12-25T04:05:13.699Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T19:22:46.681033+00:00",
       "status": "LIVE"
@@ -78,7 +78,7 @@
     {
       "slug": "defense-procurement",
       "bytes": 30910,
-      "syncedAt": "2026-12-25T03:31:26.136Z",
+      "syncedAt": "2026-12-25T04:05:14.015Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T19:08:18.641309+00:00",
       "status": "LIVE"
@@ -86,7 +86,7 @@
     {
       "slug": "nuclear-energy-intelligence",
       "bytes": 13517,
-      "syncedAt": "2026-12-25T03:31:28.137Z",
+      "syncedAt": "2026-12-25T04:05:15.820Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-21T11:57:38.191Z",
       "status": "LIVE"
@@ -94,7 +94,7 @@
     {
       "slug": "esgmap",
       "bytes": 148709,
-      "syncedAt": "2026-12-25T03:31:28.547Z",
+      "syncedAt": "2026-12-25T04:05:16.349Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-10-28",
       "status": "LIVE"
@@ -102,7 +102,7 @@
     {
       "slug": "econmap",
       "bytes": 538472,
-      "syncedAt": "2026-12-25T03:31:29.579Z",
+      "syncedAt": "2026-12-25T04:05:16.986Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-08-28T00:30:05.667Z",
       "status": "LIVE"
@@ -110,7 +110,7 @@
     {
       "slug": "macrointel",
       "bytes": 437492,
-      "syncedAt": "2026-12-25T03:31:30.035Z",
+      "syncedAt": "2026-12-25T04:05:17.346Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-20T09:23:05.523Z",
       "status": "LIVE"
@@ -118,7 +118,7 @@
     {
       "slug": "supplychain",
       "bytes": 939234,
-      "syncedAt": "2026-12-25T03:31:31.341Z",
+      "syncedAt": "2026-12-25T04:05:18.283Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-21T14:15:50.586Z",
       "status": "LIVE"
@@ -126,7 +126,7 @@
     {
       "slug": "cloudy-shiny",
       "bytes": 35383,
-      "syncedAt": "2026-12-25T03:31:32.820Z",
+      "syncedAt": "2026-12-25T04:05:19.262Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-25T03:07:37.659972+00:00",
       "status": "LIVE"
@@ -134,7 +134,7 @@
     {
       "slug": "monarch-signal",
       "bytes": 55266,
-      "syncedAt": "2026-12-25T03:31:33.034Z",
+      "syncedAt": "2026-12-25T04:05:19.561Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T23:31:44+00:00",
       "status": "LIVE"
@@ -142,15 +142,15 @@
     {
       "slug": "milcodec-receiver",
       "bytes": 921,
-      "syncedAt": "2026-12-25T03:31:33.034Z",
+      "syncedAt": "2026-12-25T04:05:19.562Z",
       "origin": "built-in-dsp",
-      "upstreamTimestamp": "2026-12-25T03:31:18.942Z",
+      "upstreamTimestamp": "2026-12-25T04:05:05.469Z",
       "status": "LIVE"
     },
     {
       "slug": "superlig-forecast",
       "bytes": 72694,
-      "syncedAt": "2026-12-25T03:31:33.780Z",
+      "syncedAt": "2026-12-25T04:05:20.182Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-22T13:56:10.349826+00:00",
       "status": "LIVE"
@@ -158,15 +158,15 @@
     {
       "slug": "prepturk",
       "bytes": 23809,
-      "syncedAt": "2026-12-25T03:31:34.173Z",
+      "syncedAt": "2026-12-25T04:05:20.886Z",
       "origin": "github-live",
-      "upstreamTimestamp": "2026-12-25T03:31:18.942Z",
+      "upstreamTimestamp": "2026-12-25T04:05:05.469Z",
       "status": "LIVE"
     },
     {
       "slug": "climate-security-index",
       "bytes": 7543,
-      "syncedAt": "2026-12-25T03:31:34.522Z",
+      "syncedAt": "2026-12-25T04:05:21.187Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T23:05:20.923559+00:00",
       "status": "LIVE"
@@ -174,7 +174,7 @@
     {
       "slug": "conflict-early-warning",
       "bytes": 7603,
-      "syncedAt": "2026-12-25T03:31:34.945Z",
+      "syncedAt": "2026-12-25T04:05:21.476Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T22:55:46.204010+00:00",
       "status": "LIVE"
@@ -182,7 +182,7 @@
     {
       "slug": "cyber-exposure-map",
       "bytes": 8463,
-      "syncedAt": "2026-12-25T03:31:35.306Z",
+      "syncedAt": "2026-12-25T04:05:21.782Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T23:16:53.404669+00:00",
       "status": "LIVE"
@@ -190,7 +190,7 @@
     {
       "slug": "nuclear-proliferation-watch",
       "bytes": 8149,
-      "syncedAt": "2026-12-25T03:31:35.662Z",
+      "syncedAt": "2026-12-25T04:05:22.084Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T23:14:34.126638+00:00",
       "status": "LIVE"
@@ -198,7 +198,7 @@
     {
       "slug": "sanctions-exposure-index",
       "bytes": 8777,
-      "syncedAt": "2026-12-25T03:31:36.057Z",
+      "syncedAt": "2026-12-25T04:05:22.382Z",
       "origin": "github-live",
       "upstreamTimestamp": "2026-12-24T22:44:26.468843+00:00",
       "status": "LIVE"
