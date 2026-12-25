@@ -3,6 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "sync:all": "node scripts/sync-all-data.mjs",
+    "sync:all:github": "node scripts/sync-all-data.mjs --github",
+    "build:spa": "vite build && node scripts/postbuild-spa.mjs",
+    "preview:spa": "vite preview --host 127.0.0.1 --port 4173",
     "pretest": "npm run build",
     "test": "node --test tests/*.test.mjs",
     "test:dist": "node --test tests/*.dist.test.mjs",
@@ -22,10 +28,23 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "esbuild": "^0.28.2",
-    "serve": "^14.2.6"
+    "serve": "^14.2.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "dependencies": {
+    "lucide-react": "^1.96.0",
+    "maplibre-gl": "^6.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
     "three": "^0.186.0"
   }
 }

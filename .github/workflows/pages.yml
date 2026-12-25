@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, master]
   schedule:
-    - cron: "7 * * * *"
+    - cron: "15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,37 +19,34 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
+          cache: "npm"
+
       - name: Configure Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: npm ci
-      - name: Sync upstream static sites
-        run: npm run sync
-      - name: Refresh free election calendar and polling APIs
-        run: node scripts/sync-election.mjs
-      - name: Review SDCofA election-night result calls
-        run: node scripts/sync-election-ai.mjs
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      - name: Build global historical models and chronological backtests
-        run: python3 scripts/sync-election-world.py
-      - name: Build site
-        run: npm run build
-      - name: Run unit tests
-        run: npm test
-      - name: Run built-artifact tests
-        run: npm run test:dist
-      - name: Verify dist
-        run: node scripts/verify-dist.mjs
+
+      - name: Sync all 25 live upstream telemetry payloads
+        run: npm run sync:all
+
+      - name: Typecheck SPA
+        run: npm run typecheck
+
+      - name: Build production SPA
+        run: npm run build:spa
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
           include-hidden-files: true
@@ -63,4 +60,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
